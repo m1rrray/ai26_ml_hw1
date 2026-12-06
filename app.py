@@ -113,5 +113,46 @@ with coefficients:
     top = weights.abs().nlargest(15).index
     st.bar_chart(weights.loc[top])
 
+    descriptions = {
+        "name": "полное название авто",
+        "fuel": "тип топлива",
+        "seller_type": "тип продавца",
+        "transmission": "тип коробки передач",
+        "owner": "категория владельца",
+        "brand": "марка авто",
+        "brand_model": "марка и модель",
+        "modification": "модификация авто",
+        "year": "год выпуска",
+        "km_driven": "пробег, км",
+        "mileage": "сколько км на литр",
+        "engine": "объём двигателя, см³",
+        "max_power": "мощность, bhp",
+        "torque": "крутящий момент, Н·м",
+        "seats": "число мест",
+        "max_torque_rpm": "обороты при максимальном моменте",
+        "year_squared": "(год выпуска − 2000)²",
+        "power_per_litre": "мощность на литр объёма",
+        "torque_per_litre": "момент на литр объёма",
+        "power_per_seat": "мощность на одно место",
+        "log_km_driven": "логарифм (пробег + 1)",
+        "log_max_power": "логарифм (мощность + 1)",
+        "log_engine": "логарифм (объём двигателя + 1)",
+        "year_x_power": "мощность × (год − 2000)",
+        "year_x_km": "пробег × (год − 2000)",
+    }
+
+    lines = []
+    for name in names:
+        kind, feature = name.split("__", 1)
+        if kind == "spline":
+            feature, index = feature.rsplit("_sp_", 1)
+            description = f"{descriptions[feature]}, сплайн {index}"
+        else:
+            description = descriptions[feature]
+        lines.append(f"- `{name}` - {description}")
+
+    with st.expander("Описание признаков"):
+        st.markdown("\n".join(lines))
+
 with report:
     st.iframe(Path(__file__).with_name("ydata-report.html"), height=800)
